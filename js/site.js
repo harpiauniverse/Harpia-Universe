@@ -1,8 +1,8 @@
 "use strict";
 
 (() => {
-  // Production stays closed until the owner configures the public HTTPS API.
-  const PRODUCTION_API_BASE = "";
+  // Public HTTPS API tunnel URL.
+  const PRODUCTION_API_BASE = "https://freedom-luxury-manuals-pleasant.trycloudflare.com";
   const LAUNCHER_DOWNLOAD_URL = "https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe";
   const LOCAL_API_BASE = "http://127.0.0.1:8000";
   const localHost = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(location.hostname);
@@ -17,6 +17,7 @@
     pendingEmail: "",
     turnstileToken: "",
     turnstileSiteKey: "",
+    turnstileDisabled: false,
     turnstileWidgetId: null,
     turnstileScriptPromise: null,
     resendTimer: null
@@ -113,7 +114,7 @@
     } else if (button.dataset.originalLabel) {
       button.textContent = button.dataset.originalLabel;
       delete button.dataset.originalLabel;
-      button.disabled = form === registerForm && !state.turnstileToken;
+      button.disabled = form === registerForm && !state.turnstileDisabled && !state.turnstileToken;
     }
   }
 
@@ -130,8 +131,12 @@
       const result = await request("/auth/turnstile/sitekey");
       setGateway(true, "Gateway disponível");
       loginSubmit.disabled = false;
+      state.turnstileDisabled = result.disabled === true;
       state.turnstileSiteKey = typeof result.siteKey === "string" ? result.siteKey : "";
-      if (state.turnstileSiteKey) {
+      if (state.turnstileDisabled) {
+        byId("registerSubmit").disabled = false;
+        byId("turnstileStatus").textContent = "Modo Playtest Online ativo — registo direto disponível.";
+      } else if (state.turnstileSiteKey) {
         byId("turnstileStatus").textContent = "Verificação anti-bot protegida por Cloudflare Turnstile.";
         if (!registerPanel.hidden) await loadTurnstile(state.turnstileSiteKey);
       } else {
@@ -247,7 +252,7 @@
       byId("inRegConfirm").focus();
       return;
     }
-    if (!state.turnstileToken) {
+    if (!state.turnstileDisabled && !state.turnstileToken) {
       showMessage("Conclui a verificação de segurança antes de criar a conta.", "error");
       return;
     }
