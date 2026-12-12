@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05090e">
+  <meta name="description" content="HARPIA Universe é um jogo espacial nativo para Windows em desenvolvimento. Conhece o projeto, cria a tua conta e acompanha o launcher oficial.">
+  <title>HARPIA Universe — O teu espaço começa aqui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script defer src="js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar para o conteúdo</a>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand-logo" href="#" aria-label="HARPIA Universe, início">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><span class="brand-title">HARPIA <span>UNIVERSE</span></span><span class="brand-sub">TACTICAL COMMAND / PETROFF GAMES</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="nav-menu" id="primary-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="#universo">O jogo</a>
+        <a class="nav-link" href="#estado">Desenvolvimento</a>
+        <a class="nav-link" href="#requisitos">Requisitos</a>
+        <a class="nav-link" href="#auth">Conta</a>
+      </nav>
+      <a class="button button-outline button-small download-link" href="#launcher" data-launcher-link aria-disabled="true">Descarregar launcher</a>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot-pulse" aria-hidden="true"></span> UM JOGO ESPACIAL EM DESENVOLVIMENTO</p>
+        <h1 class="hero-headline" id="hero-title">A tua próxima<br>fronteira é <span>o espaço.</span></h1>
+        <p class="hero-lead">Pilota uma nave, aproxima-te de uma estação orbital e assume o comando num universo que está a ganhar forma.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#auth">Criar conta de piloto</a>
+          <a class="text-link" href="#universo">Explorar o projeto</a>
+        </div>
+        <div class="pills-group" aria-label="Informação do projeto">
+          <div class="badge-spec"><strong>PLATAFORMA:</strong> WINDOWS NATIVO</div>
+          <div class="badge-spec"><strong>MOTOR:</strong> GODOT 4.7.2 .NET</div>
+          <div class="badge-spec"><strong>ESTADO:</strong> EM DESENVOLVIMENTO</div>
+        </div>
+      </div>
+      <div class="hero-visual reveal" role="img" aria-label="Arte conceptual de uma estação espacial rodeada por naves">
+        <div class="visual-caption"><span>SECTOR HARPIA PRIME</span><span>FLIGHT SYSTEM / ACTIVE DEVELOPMENT</span></div>
+        <div class="visual-coordinate"><span>H-01</span><span>ORBITAL FRONTIER</span></div>
+      </div>
+      <div class="hero-bottom"><span>HARPIA UNIVERSE</span><span>UM PROJETO INDEPENDENTE DE PETROFF GAMES</span></div>
+    </section>
+
+    <section id="universo">
+      <div class="section-header reveal">
+        <span class="section-tag">A EXPERIÊNCIA</span>
+        <h2 class="section-headline">Um universo que começa<br><span>no cockpit.</span></h2>
+        <p>O cliente atual permite explorar a cena espacial e pilotar uma nave com controlos diretos. O desenvolvimento continua por etapas, com validação antes de cada release pública.</p>
+      </div>
+      <div class="pillars-grid">
+        <article class="pillar-card reveal"><div class="pillar-icon-code">01 / VOO</div><h3 class="pillar-title">Assume os controlos</h3><p class="pillar-desc">Testa aceleração, travagem, rotação e inclinação numa cena espacial nativa para Windows.</p></article>
+        <article class="pillar-card reveal"><div class="pillar-icon-code">02 / ÓRBITA</div><h3 class="pillar-title">Encontra a estação</h3><p class="pillar-desc">Observa a nave e a estação orbital na mesma cena e alterna o foco da câmara.</p></article>
+        <article class="pillar-card reveal" id="estacao"><div class="pillar-icon-code">03 / COMANDO</div><h3 class="pillar-title">Lê o teu HUD</h3><p class="pillar-desc">A interface de voo apresenta a informação essencial e pode ser ocultada durante a navegação.</p></article>
+      </div>
+    </section>
+
+    <section id="estado">
+      <div class="section-header reveal">
+        <span class="section-tag">TRANSPARÊNCIA DE DESENVOLVIMENTO</span>
+        <h2 class="section-headline">Construído por fases.<br><span>Validado contigo.</span></h2>
+        <p>As funcionalidades são desenvolvidas e testadas localmente. Uma release só fica disponível aos jogadores depois de ser validada e aprovada.</p>
+      </div>
+      <div class="specs-panel reveal">
+        <div class="release-list">
+          <div class="release-row"><span class="release-state state-verified">VERIFICADO</span><div><strong>Cliente espacial</strong><small>Compilação, cena, nave, estação, HUD e controlos de voo testados em ambiente de desenvolvimento.</small></div></div>
+          <div class="release-row"><span class="release-state state-progress">EM DESENVOLVIMENTO</span><div><strong>Launcher Windows</strong><small>O launcher está a ser preparado. Ainda não existe instalador público para descarregar.</small></div></div>
+          <div class="release-row"><span class="release-state state-pending">PENDENTE</span><div><strong>Serviços online de produção</strong><small>A API pública HTTPS será configurada antes de abrir o registo e login no site publicado.</small></div></div>
+          <div class="release-row"><span class="release-state state-pending">COM APROVAÇÃO</span><div><strong>Releases para jogadores</strong><small>As novas versões só serão publicadas depois da validação do responsável pelo projeto.</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="launcher-notice reveal" id="launcher" aria-labelledby="launcher-title">
+      <strong id="launcher-title">ACESSO AO CLIENTE WINDOWS / LAUNCHER EM PREPARAÇÃO</strong>
+      <p>O launcher oficial tratará do acesso ao jogo e das atualizações aprovadas. O instalador ainda não está disponível; o botão será ativado quando existir uma release validada.</p>
+      <a class="button button-outline download-link" href="#launcher" data-launcher-link aria-disabled="true">Descarregar launcher Windows</a>
+      <a class="subtle-link" href="https://github.com/extremefx/Harpia-Universe/releases" target="_blank" rel="noopener noreferrer">Acompanhar releases no GitHub</a>
+    </section>
+
+    <section class="auth-container" id="auth">
+      <div class="auth-terminal reveal">
+        <div class="terminal-header"><span>HARPIA ID / ACESSO DE PILOTO</span><span class="indicator" id="gatewayState">A verificar serviço</span></div>
+        <div class="auth-tabs" id="tabGroup" role="tablist" aria-label="Escolher acesso">
+          <button class="tab-btn active" id="loginTab" role="tab" aria-selected="true" aria-controls="loginPanel" type="button">Iniciar sessão</button>
+          <button class="tab-btn" id="registerTab" role="tab" aria-selected="false" aria-controls="registerPanel" type="button">Criar conta</button>
+        </div>
+        <div class="terminal-content">
+          <div id="terminalAlert" class="alert-terminal" role="status" aria-live="polite" hidden></div>
+          <section id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
+            <form id="loginForm" onsubmit="executeLogin(event)">
+              <label class="input-group"><span class="input-label">CALLSIGN OU E-MAIL</span><input type="text" id="inLoginUser" class="tech-input" autocomplete="username" required maxlength="128" placeholder="O teu identificador"></label>
+              <label class="input-group"><span class="input-label">PALAVRA-PASSE</span><input type="password" id="inLoginPass" class="tech-input" autocomplete="current-password" required maxlength="128" placeholder="A tua palavra-passe"></label>
+              <button type="submit" class="btn-submit-action">Entrar na conta</button>
+            </form>
+            <p class="form-footnote">Ainda não tens conta? <button class="inline-action" type="button" data-open-register>Criar conta de piloto</button></p>
+          </section>
+          <section id="registerPanel" role="tabpanel" aria-labelledby="registerTab" hidden>
+            <form id="regForm" onsubmit="executeRegister(event)">
+              <label class="input-group"><span class="input-label">CALLSIGN <button class="inline-action" type="button" onclick="generateRandomCallsign()">Sugerir nome</button></span><input type="text" id="inRegCallsign" class="tech-input" autocomplete="nickname" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]+" placeholder="3 a 24 letras, números, _ ou -"></label>
+              <label class="input-group"><span class="input-label">E-MAIL</span><input type="email" id="inRegEmail" class="tech-input" autocomplete="email" required maxlength="254" placeholder="nome@exemplo.com"></label>
+              <label class="input-group"><span class="input-label">PALAVRA-PASSE / 6 A 128 CARACTERES</span><input type="password" id="inRegPass" class="tech-input" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Escolhe uma palavra-passe"></label>
+              <label class="input-group"><span class="input-label">CONFIRMAR PALAVRA-PASSE</span><input type="password" id="inRegConfirm" class="tech-input" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Repete a palavra-passe"></label>
+              <div class="turnstile-wrap"><div id="turnstileWidget"></div><p id="turnstileStatus">A carregar a verificação de segurança…</p></div>
+              <button type="submit" class="btn-submit-action" id="registerSubmit" disabled>Criar conta</button>
+            </form>
+            <p class="form-footnote">O endereço de e-mail tem de ser confirmado antes da ativação da conta.</p>
+          </section>
+          <section id="verificationPanel" class="verification-panel" hidden>
+            <span class="section-tag">CONFIRMAÇÃO DE E-MAIL</span><h3>Confirma o teu endereço</h3>
+            <p>Enviámos um código para <strong id="verificationEmail"></strong>. O código expira após 15 minutos.</p>
+            <form id="verificationForm"><label class="input-group"><span class="input-label">CÓDIGO DE SEIS DÍGITOS</span><input id="verificationCode" class="tech-input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required placeholder="000000"></label><button class="btn-submit-action" type="submit">Confirmar e ativar conta</button></form>
+            <button class="inline-action" id="resendCode" type="button">Reenviar código</button><button class="text-button" id="restartRegistration" type="button">Voltar ao formulário</button>
+          </section>
+          <section id="pilotLicenseCard" class="pilot-license" hidden aria-live="polite">
+            <div class="license-badge">SESSÃO ATIVA</div><div class="license-callsign" id="lblCallsign">PILOTO</div><div class="license-id" id="lblLicenseId"></div>
+            <div class="telemetry-grid">
+              <div class="telemetry-cell"><div class="cell-tag">CONTA</div><div class="cell-val" style="color:var(--green)">AUTENTICADA</div></div>
+              <div class="telemetry-cell"><div class="cell-tag">CRÉDITOS</div><div class="cell-val" id="lblHangarCredits">—</div></div>
+              <div class="telemetry-cell"><div class="cell-tag">ESTAÇÃO</div><div class="cell-val" id="lblStation">—</div></div>
+              <div class="telemetry-cell"><div class="cell-tag">SETOR</div><div class="cell-val" id="lblSector">—</div></div>
+            </div>
+            <a href="#launcher" class="btn-download-client download-link" data-launcher-link aria-disabled="true">Descarregar launcher oficial</a>
+            <p class="session-note">A sessão fica apenas em memória neste separador.</p><button class="text-button" id="signOut" type="button">Terminar sessão</button>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="requisitos" class="specs-panel reveal">
+      <span class="section-tag">PLATAFORMA</span><h2>Feito para Windows.</h2>
+      <p>O HARPIA é um jogo nativo para computador, não uma experiência de jogo no browser.</p>
+      <div class="specs-columns">
+        <div class="spec-cell"><div class="cell-heading">SISTEMA OPERATIVO</div><div class="cell-data">Windows 10 / 11 · 64 bits</div></div>
+        <div class="spec-cell"><div class="cell-heading">MOTOR</div><div class="cell-data">Godot 4.7.2 .NET</div></div>
+        <div class="spec-cell"><div class="cell-heading">LÓGICA DO JOGO</div><div class="cell-data">C# · .NET 10</div></div>
+        <div class="spec-cell"><div class="cell-heading">DISTRIBUIÇÃO</div><div class="cell-data">Launcher em preparação</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-wrap">
+    <a class="brand-logo" href="#"><span class="brand-mark" aria-hidden="true"></span><span><span class="brand-title">HARPIA <span>UNIVERSE</span></span><span class="brand-sub">PETROFF GAMES</span></span></a>
+    <p class="footer-copy">Um projeto em desenvolvimento, validado passo a passo.</p>
+    <a href="https://github.com/extremefx/Harpia-Universe" target="_blank" rel="noopener noreferrer">Projeto no GitHub</a>
+    <span class="footer-tagline">© <span id="copyrightYear"></span> PETROFF GAMES</span>
+  </div></footer>
+</body>
+</html>
