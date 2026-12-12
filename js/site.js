@@ -3,8 +3,7 @@
 (() => {
   // Production stays closed until the owner configures the public HTTPS API.
   const PRODUCTION_API_BASE = "";
-  // Set only after an approved Windows launcher asset has been published.
-  const LAUNCHER_DOWNLOAD_URL = "";
+  const LAUNCHER_DOWNLOAD_URL = "https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe";
   const LOCAL_API_BASE = "http://127.0.0.1:8000";
   const localHost = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(location.hostname);
   const localFile = location.protocol === "file:";
