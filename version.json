@@ -1,12 +1,12 @@
 {
-    "version":  "0.2.0",
-    "name":  "HARPIA UNIVERSE Alpha v0.2.0",
-    "clientExe":  "HARPIA.exe",
-    "authUrl":  "https://oops-passive-monkey-subscribe.trycloudflare.com",
-    "worldUrl":  "udp://woody-pasture.tun.ply.gg:30620",
-    "downloadUrl":  "https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe",
-    "packageUrl":  "https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HARPIA_Client.zip",
-    "sha256":  "48E2E4B2F0A6C23AE5BF07B31E6212260D788D405734BC12382E41D11872D3CC",
-    "mandatory":  true,
-    "notes":  "Modo Online Playtest ativo."
+  "version": "0.2.0",
+  "name": "HARPIA UNIVERSE Alpha v0.2.0",
+  "clientExe": "HARPIA.exe",
+  "authUrl": "https://headquarters-stuck-floating-peter.trycloudflare.com",
+  "worldUrl": "udp://woody-pasture.tun.ply.gg:30620",
+  "downloadUrl": "https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe",
+  "packageUrl": "https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HARPIA_Client.zip",
+  "sha256": "48E2E4B2F0A6C23AE5BF07B31E6212260D788D405734BC12382E41D11872D3CC",
+  "mandatory": true,
+  "notes": "Modo Online Playtest ativo."
 }
