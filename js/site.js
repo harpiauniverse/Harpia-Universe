@@ -2,7 +2,7 @@
 
 (() => {
   // Public HTTPS API tunnel URL.
-  const PRODUCTION_API_BASE = "https://textbook-dns-dog-functional.trycloudflare.com";
+  const PRODUCTION_API_BASE = "https://programmer-jewel-gel-owner.trycloudflare.com";
   const LAUNCHER_DOWNLOAD_URL = "https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe";
   const LOCAL_API_BASE = "http://127.0.0.1:8000";
   const localHost = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(location.hostname);
