@@ -1,8 +1,8 @@
-"use strict";
+﻿"use strict";
 
 (() => {
   // Public HTTPS API tunnel URL.
-  let PRODUCTION_API_BASE = "https://wma-moments-dvds-resolutions.trycloudflare.com";
+  let PRODUCTION_API_BASE = "https://anything-constantly-glass-merge.trycloudflare.com";
   const LAUNCHER_DOWNLOAD_URL = "https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe";
   const LOCAL_API_BASE = "http://127.0.0.1:8000";
   const localHost = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(location.hostname);
@@ -90,12 +90,12 @@
   function setGateway(isOnline, label) {
     const status = byId("gatewayState");
     status.dataset.state = isOnline ? "online" : "offline";
-    status.textContent = "● " + label;
+    status.textContent = "â— " + label;
   }
 
   async function request(path, options) {
     if (!apiBase && !localPage) {
-      throw new Error("O serviço online de produção ainda não está configurado. A conta ficará disponível quando a API HTTPS for ativada.");
+      throw new Error("O serviÃ§o online de produÃ§Ã£o ainda nÃ£o estÃ¡ configurado. A conta ficarÃ¡ disponÃ­vel quando a API HTTPS for ativada.");
     }
     const response = await fetch(apiBase + path, options || {});
     let data = {};
@@ -109,7 +109,7 @@
     if (!button) return;
     if (busy) {
       button.dataset.originalLabel = button.textContent;
-      button.textContent = busyLabel || "A processar…";
+      button.textContent = busyLabel || "A processarâ€¦";
       button.disabled = true;
     } else if (button.dataset.originalLabel) {
       button.textContent = button.dataset.originalLabel;
@@ -124,29 +124,29 @@
       setGateway(false, "API por configurar");
       loginSubmit.disabled = true;
       byId("registerSubmit").disabled = true;
-      byId("turnstileStatus").textContent = "O registo será ativado quando a API HTTPS de produção estiver configurada.";
+      byId("turnstileStatus").textContent = "O registo serÃ¡ ativado quando a API HTTPS de produÃ§Ã£o estiver configurada.";
       return;
     }
     try {
       const result = await request("/auth/turnstile/sitekey");
-      setGateway(true, "Gateway disponível");
+      setGateway(true, "Gateway disponÃ­vel");
       loginSubmit.disabled = false;
       state.turnstileDisabled = result.disabled === true;
       state.turnstileSiteKey = typeof result.siteKey === "string" ? result.siteKey : "";
       if (state.turnstileDisabled) {
         byId("registerSubmit").disabled = false;
-        byId("turnstileStatus").textContent = "Modo Playtest Online ativo — registo direto disponível.";
+        byId("turnstileStatus").textContent = "Modo Playtest Online ativo â€” registo direto disponÃ­vel.";
       } else if (state.turnstileSiteKey) {
-        byId("turnstileStatus").textContent = "Verificação anti-bot protegida por Cloudflare Turnstile.";
+        byId("turnstileStatus").textContent = "VerificaÃ§Ã£o anti-bot protegida por Cloudflare Turnstile.";
         if (!registerPanel.hidden) await loadTurnstile(state.turnstileSiteKey);
       } else {
-        byId("turnstileStatus").textContent = "A proteção de registo não está configurada neste servidor.";
+        byId("turnstileStatus").textContent = "A proteÃ§Ã£o de registo nÃ£o estÃ¡ configurada neste servidor.";
       }
     } catch (_) {
-      setGateway(false, "Gateway indisponível");
+      setGateway(false, "Gateway indisponÃ­vel");
       loginSubmit.disabled = true;
       byId("registerSubmit").disabled = true;
-      byId("turnstileStatus").textContent = "Não foi possível contactar o serviço. Tenta novamente mais tarde.";
+      byId("turnstileStatus").textContent = "NÃ£o foi possÃ­vel contactar o serviÃ§o. Tenta novamente mais tarde.";
     }
   }
 
@@ -162,7 +162,7 @@
         script.async = true;
         script.defer = true;
         script.onload = resolve;
-        script.onerror = () => reject(new Error("Não foi possível carregar a verificação de segurança."));
+        script.onerror = () => reject(new Error("NÃ£o foi possÃ­vel carregar a verificaÃ§Ã£o de seguranÃ§a."));
         document.head.appendChild(script);
       });
     }
@@ -177,17 +177,17 @@
       callback: (token) => {
         state.turnstileToken = token;
         byId("registerSubmit").disabled = false;
-        byId("turnstileStatus").textContent = "Verificação concluída.";
+        byId("turnstileStatus").textContent = "VerificaÃ§Ã£o concluÃ­da.";
       },
       "expired-callback": () => {
         state.turnstileToken = "";
         byId("registerSubmit").disabled = true;
-        byId("turnstileStatus").textContent = "A verificação expirou. Confirma novamente.";
+        byId("turnstileStatus").textContent = "A verificaÃ§Ã£o expirou. Confirma novamente.";
       },
       "error-callback": () => {
         state.turnstileToken = "";
         byId("registerSubmit").disabled = true;
-        byId("turnstileStatus").textContent = "A verificação não está disponível. Tenta novamente.";
+        byId("turnstileStatus").textContent = "A verificaÃ§Ã£o nÃ£o estÃ¡ disponÃ­vel. Tenta novamente.";
       }
     });
   }
@@ -205,7 +205,7 @@
     registerTab.setAttribute("aria-selected", String(isRegister));
     if (isRegister && state.turnstileSiteKey && state.turnstileWidgetId === null) {
       loadTurnstile(state.turnstileSiteKey).catch(() => {
-        byId("turnstileStatus").textContent = "Falha ao carregar o desafio de segurança.";
+        byId("turnstileStatus").textContent = "Falha ao carregar o desafio de seguranÃ§a.";
       });
     }
   }
@@ -227,8 +227,8 @@
   window.executeLogin = async (event) => {
     event.preventDefault();
     clearMessage();
-    setSubmitState(loginForm, true, "A autenticar…");
-    showMessage("A validar as credenciais com o serviço HARPIA.", "info");
+    setSubmitState(loginForm, true, "A autenticarâ€¦");
+    showMessage("A validar as credenciais com o serviÃ§o HARPIA.", "info");
     try {
       const data = await request("/auth/login", {
         method: "POST",
@@ -248,16 +248,16 @@
     clearMessage();
     const password = byId("inRegPass").value;
     if (password !== byId("inRegConfirm").value) {
-      showMessage("As palavras-passe não coincidem.", "error");
+      showMessage("As palavras-passe nÃ£o coincidem.", "error");
       byId("inRegConfirm").focus();
       return;
     }
     if (!state.turnstileDisabled && !state.turnstileToken) {
-      showMessage("Conclui a verificação de segurança antes de criar a conta.", "error");
+      showMessage("Conclui a verificaÃ§Ã£o de seguranÃ§a antes de criar a conta.", "error");
       return;
     }
-    setSubmitState(registerForm, true, "A criar conta…");
-    showMessage("A enviar o pedido de registo ao serviço HARPIA.", "info");
+    setSubmitState(registerForm, true, "A criar contaâ€¦");
+    showMessage("A enviar o pedido de registo ao serviÃ§o HARPIA.", "info");
     try {
       const data = await request("/auth/register", {
         method: "POST",
@@ -280,7 +280,7 @@
       registerPanel.hidden = true;
       loginPanel.hidden = true;
       verificationPanel.hidden = false;
-      showMessage(data.message || "Código enviado. Confirma o e-mail para ativar a conta.", "success");
+      showMessage(data.message || "CÃ³digo enviado. Confirma o e-mail para ativar a conta.", "success");
       startResendCooldown(60);
       byId("verificationCode").focus();
     } catch (error) {
@@ -296,8 +296,8 @@
   byId("verificationForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
-    setSubmitState(form, true, "A confirmar…");
-    showMessage("A validar o código de confirmação.", "info");
+    setSubmitState(form, true, "A confirmarâ€¦");
+    showMessage("A validar o cÃ³digo de confirmaÃ§Ã£o.", "info");
     try {
       const data = await request("/auth/register/verify", {
         method: "POST",
@@ -316,7 +316,7 @@
     const button = byId("resendCode");
     let remaining = seconds;
     button.disabled = true;
-    button.textContent = "Podes pedir outro código em " + remaining + " s";
+    button.textContent = "Podes pedir outro cÃ³digo em " + remaining + " s";
     window.clearInterval(state.resendTimer);
     state.resendTimer = window.setInterval(() => {
       remaining -= 1;
@@ -324,8 +324,8 @@
         window.clearInterval(state.resendTimer);
         state.resendTimer = null;
         button.disabled = false;
-        button.textContent = "Reenviar código";
-      } else button.textContent = "Podes pedir outro código em " + remaining + " s";
+        button.textContent = "Reenviar cÃ³digo";
+      } else button.textContent = "Podes pedir outro cÃ³digo em " + remaining + " s";
     }, 1000);
   }
 
@@ -338,7 +338,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: state.pendingEmail })
       });
-      showMessage(data.message || "Foi enviado um novo código.", "success");
+      showMessage(data.message || "Foi enviado um novo cÃ³digo.", "success");
       startResendCooldown(60);
     } catch (error) {
       showMessage(error.message, "error");
@@ -356,7 +356,7 @@
 
   async function acceptSession(data) {
     if (!data || typeof data.token !== "string" || !data.pilot) {
-      throw new Error("O servidor não devolveu uma sessão de piloto válida.");
+      throw new Error("O servidor nÃ£o devolveu uma sessÃ£o de piloto vÃ¡lida.");
     }
     state.sessionToken = data.token;
     let pilot = data.pilot;
@@ -367,7 +367,7 @@
       });
       pilot = profile.pilot || pilot;
       station = profile.station || station;
-    } catch (_) { /* A resposta de login/validação já contém os dados básicos. */ }
+    } catch (_) { /* A resposta de login/validaÃ§Ã£o jÃ¡ contÃ©m os dados bÃ¡sicos. */ }
 
     loginPanel.hidden = true;
     registerPanel.hidden = true;
@@ -376,11 +376,11 @@
     accountPanel.hidden = false;
     byId("lblCallsign").textContent = pilot.username || "Piloto";
     byId("lblLicenseId").textContent = pilot.id ? "ID DE PILOTO / " + String(pilot.id) : "CONTA AUTENTICADA";
-    byId("lblHangarCredits").textContent = Number.isFinite(Number(pilot.credits)) ? Number(pilot.credits).toLocaleString("pt-PT") + " CR" : "—";
+    byId("lblHangarCredits").textContent = Number.isFinite(Number(pilot.credits)) ? Number(pilot.credits).toLocaleString("pt-PT") + " CR" : "â€”";
     byId("lblStation").textContent = station && station.name ? station.name : "Por provisionar";
     byId("lblSector").textContent = station && Number.isFinite(Number(station.sectorX))
-      ? String(station.sectorX) + " / " + String(station.sectorY) : "—";
-    showMessage("Sessão iniciada. Os dados apresentados foram recebidos do serviço HARPIA.", "success");
+      ? String(station.sectorX) + " / " + String(station.sectorY) : "â€”";
+    showMessage("SessÃ£o iniciada. Os dados apresentados foram recebidos do serviÃ§o HARPIA.", "success");
     accountPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
@@ -391,8 +391,9 @@
     registerForm.reset();
     document.getElementById("tabGroup").hidden = false;
     selectAuthMode("login");
-    showMessage("Sessão terminada neste separador.", "info");
+    showMessage("SessÃ£o terminada neste separador.", "info");
   });
 
   checkGateway();
 })();
+
