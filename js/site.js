@@ -2,7 +2,7 @@
 
 (() => {
   // Public HTTPS API tunnel URL.
-  let PRODUCTION_API_BASE = "https://shark-hudson-trusted-way.trycloudflare.com";
+  let PRODUCTION_API_BASE = "https://gallused-autotypic-kellen.ngrok-free.dev";
   const LAUNCHER_DOWNLOAD_URL = "https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe";
   const LOCAL_API_BASE = "http://127.0.0.1:8000";
   const localHost = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(location.hostname);
@@ -97,7 +97,9 @@
     if (!apiBase && !localPage) {
       throw new Error("O serviÃ§o online de produÃ§Ã£o ainda nÃ£o estÃ¡ configurado. A conta ficarÃ¡ disponÃ­vel quando a API HTTPS for ativada.");
     }
-    const response = await fetch(apiBase + path, options || {});
+    const opts = Object.assign({}, options || {});
+    opts.headers = Object.assign({ "ngrok-skip-browser-warning": "true" }, opts.headers || {});
+    const response = await fetch(apiBase + path, opts);
     let data = {};
     try { data = await response.json(); } catch (_) {}
     if (!response.ok) throw new Error(data.detail || data.message || ("Pedido recusado (HTTP " + response.status + ")."));
