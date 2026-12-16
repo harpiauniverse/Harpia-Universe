@@ -10,7 +10,7 @@
   const localPage = localHost || localFile;
   const sameOriginApi = location.protocol === "http:" &&
     (location.port === "8000" || location.host === "127.0.0.1:8000");
-  const apiBase = sameOriginApi ? "" : (localPage ? LOCAL_API_BASE : PRODUCTION_API_BASE);
+  let apiBase = sameOriginApi ? "" : (localPage ? LOCAL_API_BASE : PRODUCTION_API_BASE);
 
   const state = {
     sessionToken: null,
@@ -119,6 +119,17 @@
   }
 
   async function checkGateway() {
+    if (!sameOriginApi && !localPage) {
+      try {
+        const vr = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+        if (vr.ok) {
+          const vj = await vr.json();
+          if (typeof vj.authUrl === "string" && vj.authUrl.startsWith("https://")) {
+            apiBase = vj.authUrl.replace(/\/+$/, "");
+          }
+        }
+      } catch (_) {}
+    }
     const loginSubmit = loginForm.querySelector('button[type="submit"]');
     if (!apiBase && !localPage) {
       setGateway(false, "API por configurar");
