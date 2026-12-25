@@ -302,7 +302,47 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
+}
+
+.community-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: #e6f2ff;
+  background: rgba(8, 20, 36, 0.85);
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.social-pill:hover {
+  transform: translateY(-2px);
+}
+
+.social-discord { border-color: rgba(88, 101, 242, 0.65); color: #c7d2fe; }
+.social-discord:hover { border-color: #818cf8; box-shadow: 0 0 18px rgba(88, 101, 242, 0.38); color: #ffffff; }
+
+.social-facebook { border-color: rgba(59, 130, 246, 0.65); color: #bfdbfe; }
+.social-facebook:hover { border-color: #60a5fa; box-shadow: 0 0 18px rgba(59, 130, 246, 0.38); color: #ffffff; }
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
 }
 
 .pills-group {
