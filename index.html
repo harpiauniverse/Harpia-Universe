@@ -3,159 +3,416 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#05090e">
-  <meta name="description" content="HARPIA Universe é um jogo espacial nativo para Windows em desenvolvimento. Conhece o projeto, cria a tua conta e acompanha o launcher oficial.">
-  <title>HARPIA Universe — O teu espaço começa aqui</title>
+  <meta name="theme-color" content="#03070c">
+  <meta name="description" content="HARPIA Universe — Simulador espacial e colonização planetária nativo para Windows (Unity 6 URP Forward+). Pilota naves pesadas, atraca na Cidadela HARPIA-01 e constrói colónias holográficas em Aurelia Prime.">
+  <title>HARPIA Universe — Comando Orbital &amp; Colonização Planetária</title>
+  <link rel="icon" type="image/png" href="assets/harpia_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <script defer src="js/site.js?v=2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=3">
+  <script defer src="js/site.js?v=3"></script>
+  <script defer src="js/effects.js?v=3"></script>
 </head>
 <body>
+  <canvas id="spaceCanvas" aria-hidden="true"></canvas>
+  <div class="hud-grid-overlay" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Saltar para o conteúdo</a>
-  <header>
+
+  <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand-logo" href="#" aria-label="HARPIA Universe, início">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span><span class="brand-title">HARPIA <span>UNIVERSE</span></span><span class="brand-sub">TACTICAL COMMAND / PETROFF GAMES</span></span>
+        <span class="brand-emblem">
+          <img src="assets/harpia_logo.png" alt="Emblema HARPIA Universe" width="44" height="44">
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">HARPIA <span>UNIVERSE</span></span>
+          <span class="brand-sub">TACTICAL COMMAND • PETROFF GAMES</span>
+        </span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU</button>
+
       <nav class="nav-menu" id="primary-nav" aria-label="Navegação principal">
-        <a class="nav-link" href="#universo">O jogo</a>
-        <a class="nav-link" href="#estado">Desenvolvimento</a>
-        <a class="nav-link" href="#requisitos">Requisitos</a>
-        <a class="nav-link" href="#auth">Conta</a>
+        <a class="nav-link" href="#universo">Sistemas</a>
+        <a class="nav-link" href="#fases">Roadmap &amp; Build</a>
+        <a class="nav-link" href="#requisitos">Especificações</a>
+        <a class="nav-link" href="#auth">Conta Piloto</a>
       </nav>
-      <a class="button button-outline button-small download-link" href="https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe">Descarregar launcher</a>
+
+      <a class="sci-btn sci-btn-outline download-link" data-launcher-link href="https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe">
+        <span class="sci-btn-filament" aria-hidden="true"></span>
+        <span class="sci-btn-label">DESCARREGAR LAUNCHER</span>
+      </a>
     </div>
   </header>
 
   <main class="container" id="main">
+    <!-- HERO SECTION -->
     <section class="hero-section" aria-labelledby="hero-title">
       <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="status-dot-pulse" aria-hidden="true"></span> UM JOGO ESPACIAL EM DESENVOLVIMENTO</p>
-        <h1 class="hero-headline" id="hero-title">A tua próxima<br>fronteira é <span>o espaço.</span></h1>
-        <p class="hero-lead">Pilota uma nave, aproxima-te de uma estação orbital e assume o comando num universo que está a ganhar forma.</p>
+        <p class="eyebrow">
+          <span class="status-dot-pulse" aria-hidden="true"></span>
+          <span id="liveReleaseBadge">BUILD ATUAL v0.8.0 • ACESSO ANTECIPADO WINDOWS</span>
+        </p>
+        <h1 class="hero-headline" id="hero-title">
+          Domina a Órbita.<br>
+          <span>Coloniza Mundos.</span>
+        </h1>
+        <p class="hero-lead">
+          Pilota a cargueira pesada <strong>ATLAS</strong> e caças <strong>PHANTOM</strong>, atraca na Cidadela Orbital <strong>HARPIA-01</strong>, minera cinturas de asteroides com drones <strong>HARPON</strong> e aterra em <strong>Aurelia Prime</strong> para erguer a tua colónia holográfica.
+        </p>
+
         <div class="hero-actions">
-          <a class="button button-primary" href="#auth">Criar conta de piloto</a>
-          <a class="text-link" href="#universo">Explorar o projeto</a>
+          <a class="sci-btn sci-btn-primary download-link" data-launcher-link href="https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe">
+            <span class="sci-btn-filament" aria-hidden="true"></span>
+            <span class="sci-btn-label">DESCARREGAR LAUNCHER (WIN64)</span>
+          </a>
+          <a class="sci-btn sci-btn-ghost" href="#auth">
+            <span class="sci-btn-filament" aria-hidden="true"></span>
+            <span class="sci-btn-label">CRIAR CONTA DE PILOTO</span>
+          </a>
         </div>
-        <div class="pills-group" aria-label="Informação do projeto">
-          <div class="badge-spec"><strong>PLATAFORMA:</strong> WINDOWS NATIVO</div>
-          <div class="badge-spec"><strong>MOTOR:</strong> GODOT 4.7.2 .NET</div>
-          <div class="badge-spec"><strong>ESTADO:</strong> EM DESENVOLVIMENTO</div>
+
+        <div class="pills-group" aria-label="Informação técnica do projeto">
+          <div class="badge-spec"><strong>MOTOR</strong> UNITY 6 • URP FORWARD+</div>
+          <div class="badge-spec"><strong>GRÁFICOS</strong> ACES • BLOOM • SSAO • STP</div>
+          <div class="badge-spec"><strong>PLATAFORMA</strong> WINDOWS 10/11 64-BIT</div>
         </div>
       </div>
-      <div class="hero-visual reveal" role="img" aria-label="Arte conceptual de uma estação espacial rodeada por naves">
-        <div class="visual-caption"><span>SECTOR HARPIA PRIME</span><span>FLIGHT SYSTEM / ACTIVE DEVELOPMENT</span></div>
-        <div class="visual-coordinate"><span>H-01</span><span>ORBITAL FRONTIER</span></div>
+
+      <div class="hero-visual reveal">
+        <div class="crest-viewport">
+          <div class="hud-corner tl" aria-hidden="true"></div>
+          <div class="hud-corner tr" aria-hidden="true"></div>
+          <div class="hud-corner bl" aria-hidden="true"></div>
+          <div class="hud-corner br" aria-hidden="true"></div>
+
+          <video class="crest-video" autoplay muted loop playsinline poster="assets/harpia_logo.png">
+            <source src="assets/harpia-crest.mp4" type="video/mp4">
+          </video>
+
+          <div class="crest-scanlines" aria-hidden="true"></div>
+          <div class="visual-caption">
+            <span>SECTOR: HARPIA PRIME [345, 289]</span>
+            <span class="live-telemetry">CITADEL HARPIA-01 • ONLINE</span>
+          </div>
+          <div class="visual-coordinate">
+            <span>AURELIA PRIME</span>
+            <span>ORBITAL &amp; SURFACE OPS</span>
+          </div>
+        </div>
       </div>
-      <div class="hero-bottom"><span>HARPIA UNIVERSE</span><span>UM PROJETO INDEPENDENTE DE PETROFF GAMES</span></div>
     </section>
 
-    <section id="universo">
-      <div class="section-header reveal">
-        <span class="section-tag">A EXPERIÊNCIA</span>
-        <h2 class="section-headline">Um universo que começa<br><span>no cockpit.</span></h2>
-        <p>O cliente atual permite explorar a cena espacial e pilotar uma nave com controlos diretos. O desenvolvimento continua por etapas, com validação antes de cada release pública.</p>
+    <!-- TELEMETRY STRIP -->
+    <section class="telemetry-strip reveal" aria-label="Resumo operacional">
+      <div class="stat-box">
+        <span class="stat-k">CIDADELA ORBITAL</span>
+        <strong class="stat-v">HARPIA-01</strong>
+        <span class="stat-s">Atraca com inércia real • Mercado &amp; Reparação</span>
       </div>
-      <div class="pillars-grid">
-        <article class="pillar-card reveal"><div class="pillar-icon-code">01 / VOO</div><h3 class="pillar-title">Assume os controlos</h3><p class="pillar-desc">Testa aceleração, travagem, rotação e inclinação numa cena espacial nativa para Windows.</p></article>
-        <article class="pillar-card reveal"><div class="pillar-icon-code">02 / ÓRBITA</div><h3 class="pillar-title">Encontra a estação</h3><p class="pillar-desc">Observa a nave e a estação orbital na mesma cena e alterna o foco da câmara.</p></article>
-        <article class="pillar-card reveal" id="estacao"><div class="pillar-icon-code">03 / COMANDO</div><h3 class="pillar-title">Lê o teu HUD</h3><p class="pillar-desc">A interface de voo apresenta a informação essencial e pode ser ocultada durante a navegação.</p></article>
+      <div class="stat-box">
+        <span class="stat-k">FROTA &amp; DRONES</span>
+        <strong class="stat-v">ATLAS • PHANTOM</strong>
+        <span class="stat-s">Drones HARPON • Dano localizado por zona</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-k">COLONIZAÇÃO</span>
+        <strong class="stat-v">COMMAND CENTER</strong>
+        <span class="stat-s">Construção holográfica • Bónus Lv.1–Lv.5</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-k">ÁRVORE DE SKILLS</span>
+        <strong class="stat-v">SPACE &amp; PLANETARY</strong>
+        <span class="stat-s">Progressão por tempo, créditos &amp; requisitos</span>
       </div>
     </section>
 
-    <section id="estado">
+    <!-- INTERACTIVE SYSTEMS SHOWCASE -->
+    <section id="universo" class="systems-section">
       <div class="section-header reveal">
-        <span class="section-tag">TRANSPARÊNCIA DE DESENVOLVIMENTO</span>
-        <h2 class="section-headline">Construído por fases.<br><span>Validado contigo.</span></h2>
-        <p>As funcionalidades são desenvolvidas e testadas localmente. Uma release só fica disponível aos jogadores depois de ser validada e aprovada.</p>
+        <span class="section-tag">ARQUITETURA DE JOGO</span>
+        <h2 class="section-headline">Da Órbita Profunda à<br><span>Superfície Planetária.</span></h2>
+        <p>Explora os quatro pilares operacionais já ativos no cliente nativo de HARPIA Universe.</p>
       </div>
+
+      <div class="showcase-shell reveal">
+        <div class="showcase-tabs" role="tablist" aria-label="Sistemas do jogo">
+          <button class="showcase-tab is-active" type="button" role="tab" aria-selected="true" data-tab="fleet">01 // FROTA &amp; FÍSICA</button>
+          <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-tab="citadel">02 // CIDADELA HARPIA-01</button>
+          <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-tab="colony">03 // COLONIZAÇÃO HOLOGRÁFICA</button>
+          <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-tab="skills">04 // SKILLS &amp; RENDERING</button>
+        </div>
+
+        <div class="showcase-panels">
+          <article class="showcase-panel is-active" data-panel="fleet">
+            <div class="panel-grid">
+              <div>
+                <span class="panel-badge">COMBATE, MINERAÇÃO &amp; INTEGRIDADE</span>
+                <h3>Física Pesada ATLAS &amp; Dano por Zona</h3>
+                <p>Controla a cargueira pesada <strong>ATLAS</strong> com inércia realista de massa e propulsão, escolta <strong>PHANTOM</strong> e drones autónomos <strong>HARPON</strong> para extração em cinturas de asteroides sólidos.</p>
+                <ul class="feature-list">
+                  <li>Colisões sólidas varridas contra asteroides, estação e terreno planetário</li>
+                  <li>Dano localizado por zona (<strong>BOW, CORE, PORT, STBD, ENG</strong>) com faíscas no ponto exato do impacto</li>
+                  <li>Holograma <em>wireframe</em> em tempo real no HUD direito com integridade por módulo</li>
+                </ul>
+              </div>
+              <div class="panel-hud-card">
+                <div class="hud-line"><span>HULL INTEGRITY</span><strong class="cyan">100% NOMINAL</strong></div>
+                <div class="hud-line"><span>MINING DRONES</span><strong>HARPON SQUAD ACTIVE</strong></div>
+                <div class="hud-line"><span>CARGO BAY</span><strong>60 / 60 BLOCKS</strong></div>
+                <div class="hud-line"><span>WARP DRIVE</span><strong class="green">SECTOR JUMP READY</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-panel" data-panel="citadel" hidden>
+            <div class="panel-grid">
+              <div>
+                <span class="panel-badge">INFRAESTRUTURA ORBITAL</span>
+                <h3>Cidadela Orbital HARPIA-01</h3>
+                <p>Uma mega-estrutura industrial viva em órbita de <strong>Aurelia Prime</strong>, equipada com anel centrífugo rotativo, holofotes volumétricos, jatos RCS e janelas com vida autónoma não-sincronizada.</p>
+                <ul class="feature-list">
+                  <li>Plataforma de pouso real com aproximação guiada por inércia</li>
+                  <li>Venda imediata de carga minerada em créditos (<strong>CR</strong>)</li>
+                  <li>Manutenção e reparação completa de casco e escudos</li>
+                </ul>
+              </div>
+              <div class="panel-hud-card">
+                <div class="hud-line"><span>DESIGNATION</span><strong class="cyan">HARPIA-01 • SEC 1.00</strong></div>
+                <div class="hud-line"><span>DOCKING PAD</span><strong class="green">CLEAR / INERTIA GUIDE</strong></div>
+                <div class="hud-line"><span>CENTRIFUGE RING</span><strong>1.5°/S ARTIFICIAL G</strong></div>
+                <div class="hud-line"><span>REFLECTION PROBE</span><strong>DYNAMIC PBR STEEL</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-panel" data-panel="colony" hidden>
+            <div class="panel-grid">
+              <div>
+                <span class="panel-badge">DOMÍNIO PLANETÁRIO</span>
+                <h3>Aurelia Prime &amp; Command Center Vivo</h3>
+                <p>Desce pela atmosfera de <strong>Aurelia Prime</strong> através de tempestades elétricas dinâmicas com relâmpagos reais, aterra no solo e ativa o modo <strong>COLONY BUILD [B]</strong>.</p>
+                <ul class="feature-list">
+                  <li>Pré-visualização holográfica adaptada à curvatura esférica do planeta</li>
+                  <li>Materialização progressiva de baixo para cima com feixe de construção</li>
+                  <li>Command Center PBR vivo com janelas autónomas, radar rotativo e persistência por piloto</li>
+                </ul>
+              </div>
+              <div class="panel-hud-card">
+                <div class="hud-line"><span>PLANETARY LOGISTICS I</span><strong class="cyan">LV. 1 → LV. 5 SCALING</strong></div>
+                <div class="hud-line"><span>COMMAND RADIUS</span><strong>120m → 400m</strong></div>
+                <div class="hud-line"><span>MODULE SLOTS</span><strong>3 → 11 LINKED HUBS</strong></div>
+                <div class="hud-line"><span>BUILD SPEED</span><strong class="green">3.5s → 1.5s HOLO</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="showcase-panel" data-panel="skills" hidden>
+            <div class="panel-grid">
+              <div>
+                <span class="panel-badge">EVOLUÇÃO &amp; MOTOR GRÁFICO</span>
+                <h3>Árvore Dupla de Skills &amp; Unity 6 URP Forward+</h3>
+                <p>Gere a tua carreira espacial através do painel <strong>SKILLS [K]</strong> com dois ramos independentes — <strong>Space Skills</strong> e <strong>Planetary Skills</strong> — com pré-requisitos reais e fila de treino.</p>
+                <ul class="feature-list">
+                  <li>Renderização <strong>URP Forward+</strong> sem limite clássico de luzes simultâneas</li>
+                  <li><strong>ACES Filmic Tonemapping</strong>, Bloom HDR, Lens Flare solar, SSAO e Anti-Aliasing SMAA/STP</li>
+                  <li>Skybox espacial HDR com Via Láctea e nebulosas subtis</li>
+                </ul>
+              </div>
+              <div class="panel-hud-card">
+                <div class="hud-line"><span>RENDER PIPELINE</span><strong class="cyan">URP FORWARD+</strong></div>
+                <div class="hud-line"><span>POST-PROCESSING</span><strong>ACES + BLOOM + SSAO</strong></div>
+                <div class="hud-line"><span>UPSCALING</span><strong>UNITY 6 STP</strong></div>
+                <div class="hud-line"><span>SKILL TREES</span><strong class="green">SPACE &amp; COLONY</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPMENT ROADMAP & CURRENT BUILD -->
+    <section id="fases" class="roadmap-section">
+      <div class="section-header reveal">
+        <span class="section-tag">ESTADO DO DESENVOLVIMENTO</span>
+        <h2 class="section-headline">Evolução Contínua.<br><span>Releases Verificadas.</span></h2>
+        <p>Cada marco é compilado, validado em teste automático e assinado criptograficamente antes de chegar ao Launcher oficial.</p>
+      </div>
+
       <div class="specs-panel reveal">
         <div class="release-list">
-          <div class="release-row"><span class="release-state state-verified">VERIFICADO</span><div><strong>Cliente espacial</strong><small>Compilação, cena, nave, estação, HUD e controlos de voo testados em ambiente de desenvolvimento.</small></div></div>
-          <div class="release-row"><span class="release-state state-progress">DISPONÍVEL</span><div><strong>Launcher Windows</strong><small>Descarrega o launcher oficial para Windows.</small></div></div>
-          <div class="release-row"><span class="release-state state-pending">PENDENTE</span><div><strong>Serviços online de produção</strong><small>A API pública HTTPS será configurada antes de abrir o registo e login no site publicado.</small></div></div>
-          <div class="release-row"><span class="release-state state-pending">COM APROVAÇÃO</span><div><strong>Releases para jogadores</strong><small>As novas versões só serão publicadas depois da validação do responsável pelo projeto.</small></div></div>
+          <div class="release-row">
+            <span class="release-state state-verified">ATIVO v0.8.0</span>
+            <div>
+              <strong>Cliente Espacial Unity 6 &amp; Cidadela HARPIA-01</strong>
+              <small>Voo, mineração, drones HARPON, colisão sólida por zonas, holograma de danos e docagem orbital funcional.</small>
+            </div>
+          </div>
+          <div class="release-row">
+            <span class="release-state state-verified">ATIVO v0.8.0</span>
+            <div>
+              <strong>Colonização Holográfica &amp; Command Center</strong>
+              <small>Pouso em Aurelia Prime, tempestades com relâmpagos, colocação holográfica esférica e bónus progressivos Lv.1–Lv.5.</small>
+            </div>
+          </div>
+          <div class="release-row">
+            <span class="release-state state-verified">DISPONÍVEL</span>
+            <div>
+              <strong>Launcher Oficial Windows (Auto-Update Assinado)</strong>
+              <small>Descarrega o executável oficial e mantém o jogo atualizado automaticamente com manifesto assinado RSA.</small>
+            </div>
+          </div>
+          <div class="release-row">
+            <span class="release-state state-progress">PRÓXIMA FASE</span>
+            <div>
+              <strong>Infraestruturas Coloniais Avançadas &amp; Economia Planetária</strong>
+              <small>Geradores de energia de superfície, habitats populacionais, minas planetárias e expansão de frotas.</small>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- LAUNCHER DOWNLOAD TERMINAL -->
     <section class="launcher-notice reveal" id="launcher" aria-labelledby="launcher-title">
-      <strong id="launcher-title">LAUNCHER OFICIAL PARA WINDOWS</strong>
-      <p>Descarrega o launcher do HARPIA Universe para Windows.</p>
-      <a class="button button-outline download-link" href="https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe">Descarregar launcher Windows</a>
-      <a class="subtle-link" href="https://github.com/harpiauniverse/Harpia-Universe/releases" target="_blank" rel="noopener noreferrer">Acompanhar releases no GitHub</a>
+      <div class="launcher-copy">
+        <span class="section-tag">DISTRIBUIÇÃO OFICIAL</span>
+        <h2 id="launcher-title">Descarrega o Launcher HARPIA</h2>
+        <p>O <strong>HarpiaLauncher.exe</strong> verifica a integridade dos ficheiros, transfere a versão mais recente (<strong>v0.8.0</strong>) e liga-te diretamente à tua conta de piloto.</p>
+      </div>
+      <div class="launcher-actions">
+        <a class="sci-btn sci-btn-primary download-link" data-launcher-link href="https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe">
+          <span class="sci-btn-filament" aria-hidden="true"></span>
+          <span class="sci-btn-label">DESCARREGAR LAUNCHER (.EXE)</span>
+        </a>
+        <a class="subtle-link" href="https://github.com/harpiauniverse/Harpia-Universe/releases" target="_blank" rel="noopener noreferrer">Ver histórico de releases no GitHub ↗</a>
+      </div>
     </section>
 
+    <!-- PILOT ACCOUNT / AUTH TERMINAL (100% compatible with site.js) -->
     <section class="auth-container" id="auth">
       <div class="auth-terminal reveal">
-        <div class="terminal-header"><span>HARPIA ID / ACESSO DE PILOTO</span><span class="indicator" id="gatewayState">A verificar serviço</span></div>
+        <div class="terminal-header">
+          <span>HARPIA ID // PORTAL DE PILOTO</span>
+          <span class="indicator" id="gatewayState">A verificar serviço</span>
+        </div>
+
         <div class="auth-tabs" id="tabGroup" role="tablist" aria-label="Escolher acesso">
           <button class="tab-btn active" id="loginTab" role="tab" aria-selected="true" aria-controls="loginPanel" type="button">Iniciar sessão</button>
           <button class="tab-btn" id="registerTab" role="tab" aria-selected="false" aria-controls="registerPanel" type="button">Criar conta</button>
         </div>
+
         <div class="terminal-content">
           <div id="terminalAlert" class="alert-terminal" role="status" aria-live="polite" hidden></div>
+
           <section id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
             <form id="loginForm" onsubmit="executeLogin(event)">
-              <label class="input-group"><span class="input-label">CALLSIGN OU E-MAIL</span><input type="text" id="inLoginUser" class="tech-input" autocomplete="username" required maxlength="128" placeholder="O teu identificador"></label>
-              <label class="input-group"><span class="input-label">PALAVRA-PASSE</span><input type="password" id="inLoginPass" class="tech-input" autocomplete="current-password" required maxlength="128" placeholder="A tua palavra-passe"></label>
+              <label class="input-group">
+                <span class="input-label">CALLSIGN OU E-MAIL</span>
+                <input type="text" id="inLoginUser" class="tech-input" autocomplete="username" required maxlength="128" placeholder="O teu identificador de piloto">
+              </label>
+              <label class="input-group">
+                <span class="input-label">PALAVRA-PASSE</span>
+                <input type="password" id="inLoginPass" class="tech-input" autocomplete="current-password" required maxlength="128" placeholder="A tua palavra-passe">
+              </label>
               <button type="submit" class="btn-submit-action">Entrar na conta</button>
             </form>
-            <p class="form-footnote">Ainda não tens conta? <button class="inline-action" type="button" data-open-register>Criar conta de piloto</button></p>
+            <p class="form-footnote">Ainda não tens licença de piloto? <button class="inline-action" type="button" data-open-register>Criar conta agora</button></p>
           </section>
+
           <section id="registerPanel" role="tabpanel" aria-labelledby="registerTab" hidden>
             <form id="regForm" onsubmit="executeRegister(event)">
-              <label class="input-group"><span class="input-label">CALLSIGN <button class="inline-action" type="button" onclick="generateRandomCallsign()">Sugerir nome</button></span><input type="text" id="inRegCallsign" class="tech-input" autocomplete="nickname" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]+" placeholder="3 a 24 letras, números, _ ou -"></label>
-              <label class="input-group"><span class="input-label">E-MAIL</span><input type="email" id="inRegEmail" class="tech-input" autocomplete="email" required maxlength="254" placeholder="nome@exemplo.com"></label>
-              <label class="input-group"><span class="input-label">PALAVRA-PASSE / 6 A 128 CARACTERES</span><input type="password" id="inRegPass" class="tech-input" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Escolhe uma palavra-passe"></label>
-              <label class="input-group"><span class="input-label">CONFIRMAR PALAVRA-PASSE</span><input type="password" id="inRegConfirm" class="tech-input" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Repete a palavra-passe"></label>
-              <div class="turnstile-wrap"><div id="turnstileWidget"></div><p id="turnstileStatus">A carregar a verificação de segurança…</p></div>
-              <button type="submit" class="btn-submit-action" id="registerSubmit" disabled>Criar conta</button>
+              <label class="input-group">
+                <span class="input-label">CALLSIGN <button class="inline-action" type="button" onclick="generateRandomCallsign()">Sugerir callsign</button></span>
+                <input type="text" id="inRegCallsign" class="tech-input" autocomplete="nickname" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]+" placeholder="3 a 24 letras, números, _ ou -">
+              </label>
+              <label class="input-group">
+                <span class="input-label">E-MAIL</span>
+                <input type="email" id="inRegEmail" class="tech-input" autocomplete="email" required maxlength="254" placeholder="piloto@exemplo.com">
+              </label>
+              <label class="input-group">
+                <span class="input-label">PALAVRA-PASSE (6 A 128 CARACTERES)</span>
+                <input type="password" id="inRegPass" class="tech-input" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Escolhe uma palavra-passe segura">
+              </label>
+              <label class="input-group">
+                <span class="input-label">CONFIRMAR PALAVRA-PASSE</span>
+                <input type="password" id="inRegConfirm" class="tech-input" autocomplete="new-password" required minlength="6" maxlength="128" placeholder="Repete a palavra-passe">
+              </label>
+              <div class="turnstile-wrap">
+                <div id="turnstileWidget"></div>
+                <p id="turnstileStatus">A carregar a verificação de segurança…</p>
+              </div>
+              <button type="submit" class="btn-submit-action" id="registerSubmit" disabled>Criar conta de piloto</button>
             </form>
             <p class="form-footnote">O endereço de e-mail tem de ser confirmado antes da ativação da conta.</p>
           </section>
+
           <section id="verificationPanel" class="verification-panel" hidden>
-            <span class="section-tag">CONFIRMAÇÃO DE E-MAIL</span><h3>Confirma o teu endereço</h3>
-            <p>Enviámos um código para <strong id="verificationEmail"></strong>. O código expira após 15 minutos.</p>
-            <form id="verificationForm"><label class="input-group"><span class="input-label">CÓDIGO DE SEIS DÍGITOS</span><input id="verificationCode" class="tech-input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required placeholder="000000"></label><button class="btn-submit-action" type="submit">Confirmar e ativar conta</button></form>
-            <button class="inline-action" id="resendCode" type="button">Reenviar código</button><button class="text-button" id="restartRegistration" type="button">Voltar ao formulário</button>
+            <span class="section-tag">CONFIRMAÇÃO DE E-MAIL</span>
+            <h3>Confirma o teu endereço</h3>
+            <p>Enviámos um código de 6 dígitos para <strong id="verificationEmail"></strong>. O código expira após 15 minutos.</p>
+            <form id="verificationForm">
+              <label class="input-group">
+                <span class="input-label">CÓDIGO DE SEIS DÍGITOS</span>
+                <input id="verificationCode" class="tech-input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required placeholder="000000">
+              </label>
+              <button class="btn-submit-action" type="submit">Confirmar e ativar conta</button>
+            </form>
+            <div class="verify-actions">
+              <button class="inline-action" id="resendCode" type="button">Reenviar código</button>
+              <button class="text-button" id="restartRegistration" type="button">Voltar ao formulário</button>
+            </div>
           </section>
+
           <section id="pilotLicenseCard" class="pilot-license" hidden aria-live="polite">
-            <div class="license-badge">SESSÃO ATIVA</div><div class="license-callsign" id="lblCallsign">PILOTO</div><div class="license-id" id="lblLicenseId"></div>
+            <div class="license-badge">SESSÃO ATIVA // AUTORIZADO</div>
+            <div class="license-callsign" id="lblCallsign">PILOTO</div>
+            <div class="license-id" id="lblLicenseId"></div>
             <div class="telemetry-grid">
-              <div class="telemetry-cell"><div class="cell-tag">CONTA</div><div class="cell-val" style="color:var(--green)">AUTENTICADA</div></div>
+              <div class="telemetry-cell"><div class="cell-tag">CONTA</div><div class="cell-val green">AUTENTICADA</div></div>
               <div class="telemetry-cell"><div class="cell-tag">CRÉDITOS</div><div class="cell-val" id="lblHangarCredits">—</div></div>
               <div class="telemetry-cell"><div class="cell-tag">ESTAÇÃO</div><div class="cell-val" id="lblStation">—</div></div>
               <div class="telemetry-cell"><div class="cell-tag">SETOR</div><div class="cell-val" id="lblSector">—</div></div>
             </div>
-            <a href="https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe" class="btn-download-client download-link">Descarregar launcher oficial</a>
-            <p class="session-note">A sessão fica apenas em memória neste separador.</p><button class="text-button" id="signOut" type="button">Terminar sessão</button>
+            <a href="https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe" data-launcher-link class="btn-download-client download-link">Descarregar launcher oficial</a>
+            <p class="session-note">A sessão fica apenas em memória neste separador.</p>
+            <button class="text-button" id="signOut" type="button">Terminar sessão</button>
           </section>
         </div>
       </div>
     </section>
 
+    <!-- SYSTEM SPECS -->
     <section id="requisitos" class="specs-panel reveal">
-      <span class="section-tag">PLATAFORMA</span><h2>Feito para Windows.</h2>
-      <p>O HARPIA é um jogo nativo para computador, não uma experiência de jogo no browser.</p>
+      <span class="section-tag">ESPECIFICAÇÕES TÉCNICAS</span>
+      <h2>Cliente Nativo para Windows.</h2>
+      <p>Desenvolvido para desempenho nativo, física espacial contínua e qualidade visual cinematográfica.</p>
       <div class="specs-columns">
         <div class="spec-cell"><div class="cell-heading">SISTEMA OPERATIVO</div><div class="cell-data">Windows 10 / 11 · 64 bits</div></div>
-        <div class="spec-cell"><div class="cell-heading">MOTOR</div><div class="cell-data">Godot 4.7.2 .NET</div></div>
-        <div class="spec-cell"><div class="cell-heading">LÓGICA DO JOGO</div><div class="cell-data">C# · .NET 10</div></div>
-        <div class="spec-cell"><div class="cell-heading">DISTRIBUIÇÃO</div><div class="cell-data">Launcher em preparação</div></div>
+        <div class="spec-cell"><div class="cell-heading">MOTOR GRÁFICO</div><div class="cell-data">Unity 6 (URP Forward+)</div></div>
+        <div class="spec-cell"><div class="cell-heading">ARQUITETURA</div><div class="cell-data">C# · .NET · API Segura</div></div>
+        <div class="spec-cell"><div class="cell-heading">DISTRIBUIÇÃO</div><div class="cell-data">HarpiaLauncher.exe (Auto-Update)</div></div>
       </div>
     </section>
   </main>
 
-  <footer><div class="container footer-wrap">
-    <a class="brand-logo" href="#"><span class="brand-mark" aria-hidden="true"></span><span><span class="brand-title">HARPIA <span>UNIVERSE</span></span><span class="brand-sub">PETROFF GAMES</span></span></a>
-    <p class="footer-copy">Um projeto em desenvolvimento, validado passo a passo.</p>
-    <a href="https://github.com/harpiauniverse/Harpia-Universe" target="_blank" rel="noopener noreferrer">Projeto no GitHub</a>
-    <span class="footer-tagline">© <span id="copyrightYear"></span> PETROFF GAMES</span>
-  </div></footer>
+  <footer>
+    <div class="container footer-wrap">
+      <a class="brand-logo" href="#">
+        <span class="brand-emblem">
+          <img src="assets/harpia_logo.png" alt="HARPIA Universe" width="36" height="36">
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">HARPIA <span>UNIVERSE</span></span>
+          <span class="brand-sub">PETROFF GAMES</span>
+        </span>
+      </a>
+      <p class="footer-copy">Comando orbital, mineração em asteroides e colonização planetária.</p>
+      <a class="footer-link" href="https://github.com/harpiauniverse/Harpia-Universe" target="_blank" rel="noopener noreferrer">Repositório GitHub ↗</a>
+      <span class="footer-tagline">© <span id="copyrightYear"></span> PETROFF GAMES</span>
+    </div>
+  </footer>
 </body>
 </html>
