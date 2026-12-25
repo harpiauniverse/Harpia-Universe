@@ -94,13 +94,14 @@ body {
 .brand-emblem {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 8px;
-  background: rgba(10, 24, 42, 0.85);
-  border: 1px solid rgba(34, 211, 238, 0.45);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+  background: #040911;
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.28);
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .brand-emblem img {
