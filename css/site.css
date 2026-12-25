@@ -94,8 +94,8 @@ body {
 .brand-emblem {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 54px;
+  height: 54px;
   border-radius: 8px;
   background: #040911;
   border: 1px solid rgba(34, 211, 238, 0.55);
