@@ -3,7 +3,7 @@
     "name":  "HARPIA UNIVERSE Alpha v0.2.90",
     "clientExe":  "HARPIA.exe",
     "authUrl":  "https://gallused-autotypic-kellan.ngrok-free.dev",
-    "worldUrl":  "udp://woody-pasture.tun.ply.gg:30620",
+    "worldUrl":  "udp://85.243.167.197:7777",
     "downloadUrl":  "https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HarpiaLauncher.exe",
     "packageUrl":  "https://github.com/harpiauniverse/Harpia-Universe/releases/latest/download/HARPIA_Client.zip",
     "sha256":  "48E2E4B2F0A6C23AE5BF07B31E6212260D788D405734BC12382E41D11872D3CC",
